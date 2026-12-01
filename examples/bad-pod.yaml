@@ -1,0 +1,12 @@
+# Deliberately insecure. Must be REJECTED by the baseline.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: bad-pod
+  namespace: default
+spec:
+  containers:
+    - name: bad
+      image: nginx:latest
+      securityContext:
+        privileged: true
